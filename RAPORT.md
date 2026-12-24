@@ -9,12 +9,12 @@
 
 ## Eroarea 2
 
-- Pași de reproducere și date folosite
-- Rezultat observat
-- Rezultat așteptat
-- Fișier, componentă și cauză
-- Modificare efectuată
-- Retestare și rezultat
+- Pași de reproducere și date folosite: Pe pagina principală (`/`), am introdus textul cu majuscule „PERMIS” în câmpul de căutare și am selectat categoria „Transport” (obținând 1 rezultat: „Preschimbarea permisului”), apoi am apăsat butonul „Resetează”. Am repetat testul selectând doar categoria „Acte” (2 rezultate) și apăsând „Resetează”.
+- Rezultat observat: Câmpul de căutare s-a golit, însă lista derulantă de categorii a rămas setată pe categoria selectată anterior („Transport”, respectiv „Acte”), iar lista a rămas filtrată la 2 servicii în loc de toate cele 6.
+- Rezultat așteptat: Apăsarea butonului „Resetează” trebuie să golească atât textul de căutare, cât și filtrul de categorie, revenind la „Toate categoriile” și afișând toate cele 6 servicii (`Rezultate (6)`).
+- Fișier, componentă și cauză: `src/Catalog.jsx`, componenta `Catalog` — funcția `reset()` apela doar `setQuery('')`, fără să reseteze starea `category`.
+- Modificare efectuată: Am adăugat apelul `setCategory('')` în funcția `reset()` din `src/Catalog.jsx`.
+- Retestare și rezultat: După modificare, căutarea ignoră majusculele (ex. „PERMIS”) și se combină corect cu filtrul de categorie, contorul `Rezultate (n)` corespunde numărului de carduri afișate (inclusiv `Rezultate (0)` cu mesajul „Niciun serviciu găsit. Încearcă alți termeni.”), iar apăsarea butonului „Resetează” readuce complet catalogul la „Toate categoriile” și la toate cele 6 servicii.
 
 ## Eroarea 3
 
