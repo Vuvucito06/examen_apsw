@@ -23,6 +23,8 @@ input, select, button { font:inherit; cursor:pointer }
 input { border:0; cursor:text }
 button { font-weight:bold; justify-content:center }
 button:hover { background:#c6ddfc }
+button.saved { background:#fdecec; color:#a61b1b }
+button.saved:hover { background:#fbd5d5 }
 .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
 article { display:flex; flex-direction:column; background:white; border:1px solid #dae3ef; border-radius:16px; padding:24px }
 .tag { color:#006d67; font-weight:bold; font-size:14px }
