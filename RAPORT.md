@@ -18,12 +18,12 @@
 
 ## Eroarea 3
 
-- Pași de reproducere și date folosite
-- Rezultat observat
-- Rezultat așteptat
-- Fișier, componentă și cauză
-- Modificare efectuată
-- Retestare și rezultat
+- Pași de reproducere și date folosite: Am comparat cardurile din catalog cu fișele de detalii pentru serviciile cu taxă 0 — „Confirmarea domiciliului” (`/servicii/domiciliu`), „Adeverință de studii” (`/servicii/studii`) și „Bursă de merit” (`/servicii/bursa`) — precum și pentru serviciile cu taxă nenulă — „Preschimbarea permisului” (`180 lei`), „Duplicat certificat de naștere” (`60 lei`) și „Abonament de parcare” (`120 lei`), verificând titlul, taxa, termenul și lista actelor față de datele din `src/services.js`.
+- Rezultat observat: Pentru serviciile cu `fee: 0`, în catalog era afișat „Gratuit”, dar în pagina de detalii apărea „Taxă • Nespecificată”.
+- Rezultat așteptat: Titlul și taxa trebuie să coincidă între catalog și fișa serviciului, afișând „Gratuit” pentru taxa zero, iar termenul și lista de acte necesare trebuie să corespundă exact datelor din `src/services.js`.
+- Fișier, componentă și cauză: `src/Details.jsx`, componenta `Details` — expresia condițională pentru afișarea taxei (`service.fee ? service.fee + ' lei' : 'Nespecificată'`) trata valoarea `0` ca falsy și afișa textul `'Nespecificată'` în loc de `'Gratuit'`.
+- Modificare efectuată: Am înlocuit expresia din `src/Details.jsx` cu `service.fee === 0 ? 'Gratuit' : service.fee + ' lei'`, identică cu cea din `src/ServiceCard.jsx`.
+- Retestare și rezultat: Am reverificat toate cele 6 servicii: titlurile, taxele („Gratuit” pentru `domiciliu`, `studii`, `bursa` și „180 lei”, „60 lei”, „120 lei” pentru celelalte), termenele în zile lucrătoare și listele de acte necesare coincid integral între catalog, fișa serviciului și `src/services.js`.
 
 ## Servicii favorite
 - Componente create sau modificate
